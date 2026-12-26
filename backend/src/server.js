@@ -114,6 +114,12 @@ app.post("/api/login", async (req, res) => {
   }
 });
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "FunGram backend is running successfully!"
+  });
+});
 
 const port = Number(process.env.PORT) || 5000;
 
