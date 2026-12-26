@@ -31,8 +31,12 @@ export default function Login({ go, notify }) {
   return (
     <main className="min-h-full w-full max-w-[400px] mx-auto flex flex-col px-5 pb-5">
       <header className="-mx-5 py-4 border-b border-[#3A3A3C] flex justify-center">
-        <Logo />
-      </header>
+  <img
+    src="/public/logo.webp"
+    alt="InstaGram logo"
+    className="w-[76px] h-[76px] object-contain"
+  />
+</header>
       <div className="mt-6 mb-5 flex items-center gap-2">
         <button
           type="button"
@@ -41,7 +45,7 @@ export default function Login({ go, notify }) {
         >
           ‹
         </button>
-        <h1 className="text-lg font-bold">Log in to FunGram</h1>
+        <h1 className="text-lg font-bold">Log in to Instagram</h1>
       </div>
       <form noValidate onSubmit={submit} className="flex flex-col gap-3">
         <Field
@@ -96,7 +100,7 @@ export default function Login({ go, notify }) {
           Create new account
         </Button>
         <footer className="pt-2 flex flex-col items-center text-[#98989F]">
-          <div className="text-sm font-bold">FunGram</div>
+          <div className="text-sm font-bold">From Meta</div>
         </footer>
       </div>
     </main>
