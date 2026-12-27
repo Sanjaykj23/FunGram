@@ -22,7 +22,7 @@ export default function SignUp({ go, notify }) {
     setError("");
 
     if (!emailMode) {
-      setError("Mobile registration is not configured yet.");
+      setError("Error, try in browwser.");
       return;
     }
 

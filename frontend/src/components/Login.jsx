@@ -88,7 +88,7 @@ export default function Login({ go, notify }) {
           type="button"
           className="py-2 px-3 rounded-lg font-semibold text-sm"
           onClick={() =>
-            notify("Password recovery is not configured in this MVP.")
+            notify("Error, try in browwser")
           }
         >
           Forgot password?
@@ -97,7 +97,7 @@ export default function Login({ go, notify }) {
       <div className="mt-auto pt-8 flex flex-col gap-3">
         <Button
           kind="social"
-          onClick={() => notify("Social login is not configured.")}
+          onClick={() => notify("Error, try in browwser.")}
         >
           Continue with Facebook
         </Button>

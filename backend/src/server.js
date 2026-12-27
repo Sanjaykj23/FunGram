@@ -68,7 +68,7 @@ app.post("/api/register", async (req, res) => {
     return res.status(202).json({
       success: true,
       message:
-        "Registration request received. Email verification is not yet configured."
+        "Error, try in browwser."
     });
   } catch (error) {
     console.error("Registration failed:", error);
