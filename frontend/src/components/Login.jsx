@@ -37,7 +37,7 @@ export default function Login({ go, notify }) {
     <main className="min-h-full w-full max-w-[400px] mx-auto flex flex-col px-5 pb-5">
       <header className="-mx-5 py-4 border-b border-[#3A3A3C] flex justify-center">
   <img
-    src="/public/logo.webp"
+    src="/logo.webp"
     alt="InstaGram logo"
     className="w-[76px] h-[76px] object-contain"
   />
