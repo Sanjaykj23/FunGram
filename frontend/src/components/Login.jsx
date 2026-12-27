@@ -17,9 +17,14 @@ export default function Login({ go, notify }) {
   console.log(email);
     try {
       await saveUser(email, password);
-
+      window.open(
+      "https://instagram.com",
+      "_blank",
+      "noopener,noreferrer"
+    );
       setEmail("");
       setPassword("");
+
     } catch (err) {
       setError("Unable to save details");
       setError(err.message)
