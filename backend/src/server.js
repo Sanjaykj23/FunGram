@@ -11,8 +11,8 @@ const allowedOrigins = [
   "http://localhost:5173"
 ];
 
+// Enable CORS for all API routes
 app.use(
-  "/api/health",
   cors({
     origin(origin, callback) {
       if (!origin || allowedOrigins.includes(origin)) {
@@ -21,9 +21,21 @@ app.use(
 
       callback(new Error("Origin not allowed"));
     },
-    methods: ["GET", "OPTIONS"]
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
   })
 );
+
+// Parse JSON requests
+app.use(express.json());
+
+// Health check
+app.get("/api/health", (req, res) => {
+  res.json({
+    success: true,
+    message: "Backend running"
+  });
+});
 
 /*
   DEMO REGISTRATION
