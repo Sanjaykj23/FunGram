@@ -5,28 +5,25 @@ import { pool } from "./db.js";
 
 const app = express();
 
+const allowedOrigins = [
+  "https://frontend-chi-ashen-11.vercel.app",
+  "https://localhost",
+  "http://localhost:5173"
+];
+
 app.use(
+  "/api/health",
   cors({
-    origin: process.env.FRONTEND_ORIGIN
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      callback(new Error("Origin not allowed"));
+    },
+    methods: ["GET", "OPTIONS"]
   })
 );
-
-app.use(express.json({ limit: "10kb" }));
-
-app.get("/api/health", async (req, res) => {
-  try {
-    await pool.query("SELECT 1");
-    res.json({
-      success: true,
-      message: "FunGram backend connected"
-    });
-  } catch {
-    res.status(503).json({
-      success: false,
-      message: "Database unavailable"
-    });
-  }
-});
 
 /*
   DEMO REGISTRATION
